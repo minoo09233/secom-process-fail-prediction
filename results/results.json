@@ -1,0 +1,205 @@
+{
+  "eda": {
+    "n_samples": 1567,
+    "n_sensors": 590,
+    "n_fail": 104,
+    "fail_rate_pct": 6.64,
+    "all_pass_baseline_accuracy_pct": 93.36,
+    "missing_cells_pct": 4.54,
+    "sensors_with_any_missing": 538,
+    "sensors_missing_over_50pct": 28,
+    "constant_sensors": 116,
+    "period": "2008-07-19 ~ 2008-10-17",
+    "monthly_fail_rate_pct": {
+      "2008-07": [
+        63,
+        22.2
+      ],
+      "2008-08": [
+        555,
+        9.2
+      ],
+      "2008-09": [
+        590,
+        2.9
+      ],
+      "2008-10": [
+        359,
+        6.1
+      ]
+    }
+  },
+  "preprocess_full_data": {
+    "after_missing_constant_filter": 446,
+    "after_correlation_filter": 272
+  },
+  "cv": {
+    "LogReg": {
+      "roc_auc": "0.672 ± 0.034",
+      "pr_auc": "0.159 ± 0.036",
+      "pr_auc_random_baseline": 0.066
+    },
+    "RandomForest": {
+      "roc_auc": "0.755 ± 0.015",
+      "pr_auc": "0.185 ± 0.014",
+      "pr_auc_random_baseline": 0.066
+    },
+    "HistGB": {
+      "roc_auc": "0.701 ± 0.046",
+      "pr_auc": "0.182 ± 0.027",
+      "pr_auc_random_baseline": 0.066
+    }
+  },
+  "leakage_check": {
+    "leaky_select_then_cv_auc": "0.730",
+    "clean_select_inside_cv_auc": "0.735"
+  },
+  "time_split": {
+    "train_fail_rate_pct": 7.1,
+    "test_fail_rate_pct": 5.5,
+    "LogReg": {
+      "roc_auc": 0.625,
+      "pr_auc": 0.078
+    },
+    "RandomForest": {
+      "roc_auc": 0.559,
+      "pr_auc": 0.069
+    },
+    "HistGB": {
+      "roc_auc": 0.575,
+      "pr_auc": 0.072
+    }
+  },
+  "threshold": {
+    "model": "RandomForest",
+    "default_0.5": {
+      "tp": 0,
+      "fn": 104,
+      "fp": 0,
+      "tn": 1463
+    },
+    "cost_optimal": {
+      "threshold": 0.12,
+      "tp": 57,
+      "fn": 47,
+      "fp": 277,
+      "tn": 1186,
+      "recall_pct": 54.8,
+      "flagged_pct_of_all": 21.3
+    },
+    "recall_50pct": {
+      "tp": 52,
+      "fn": 52,
+      "fp": 233,
+      "tn": 1230,
+      "flagged_pct_of_all": 18.2
+    },
+    "recall_80pct": {
+      "tp": 84,
+      "fn": 20,
+      "fp": 601,
+      "tn": 862,
+      "flagged_pct_of_all": 43.7
+    }
+  },
+  "top_sensor_stability": {
+    "appears_in_all_5_folds": [
+      "S033",
+      "S059",
+      "S103",
+      "S247"
+    ],
+    "appears_in_>=3_folds": [
+      "S033",
+      "S059",
+      "S103",
+      "S129",
+      "S130",
+      "S205",
+      "S247",
+      "S510"
+    ],
+    "unique_sensors_in_any_top10": 21
+  },
+  "top10_sensors_full_fit": {
+    "S059": {
+      "rf_importance": 0.0296,
+      "median_fail": 5.5223,
+      "median_pass": 0.7223,
+      "mannwhitney_p": 5.68e-11,
+      "missing_pct": 0.4
+    },
+    "S103": {
+      "rf_importance": 0.0193,
+      "median_fail": -0.0082,
+      "median_pass": -0.0102,
+      "mannwhitney_p": 9.55e-09,
+      "missing_pct": 0.1
+    },
+    "S247": {
+      "rf_importance": 0.0141,
+      "median_fail": 0.0421,
+      "median_pass": 0.0262,
+      "mannwhitney_p": 1.07e-06,
+      "missing_pct": 45.6
+    },
+    "S130": {
+      "rf_importance": 0.0133,
+      "median_fail": 0.771,
+      "median_pass": 0.7586,
+      "mannwhitney_p": 0.00833,
+      "missing_pct": 0.6
+    },
+    "S033": {
+      "rf_importance": 0.0126,
+      "median_fail": 8.8941,
+      "median_pass": 8.7662,
+      "mannwhitney_p": 0.000161,
+      "missing_pct": 0.1
+    },
+    "S510": {
+      "rf_importance": 0.0112,
+      "median_fail": 58.2324,
+      "median_pass": 46.3768,
+      "mannwhitney_p": 3.45e-06,
+      "missing_pct": 0.1
+    },
+    "S205": {
+      "rf_importance": 0.0098,
+      "median_fail": 9.16,
+      "median_pass": 7.66,
+      "mannwhitney_p": 4.72e-05,
+      "missing_pct": 0.4
+    },
+    "S129": {
+      "rf_importance": 0.0093,
+      "median_fail": 0.0,
+      "median_pass": -0.1419,
+      "mannwhitney_p": 4.83e-05,
+      "missing_pct": 0.6
+    },
+    "S028": {
+      "rf_importance": 0.0093,
+      "median_fail": 68.1556,
+      "median_pass": 69.2444,
+      "mannwhitney_p": 6.96e-05,
+      "missing_pct": 0.1
+    },
+    "S021": {
+      "rf_importance": 0.0086,
+      "median_fail": -5447.25,
+      "median_pass": -5529.0,
+      "mannwhitney_p": 0.000446,
+      "missing_pct": 0.1
+    }
+  },
+  "spc": {
+    "sensor": "S059",
+    "center": 9.1365,
+    "UCL": 53.1834,
+    "LCL": -34.9105,
+    "out_of_control_points": 3,
+    "fail_rate_when_out_of_control_pct": 33.3,
+    "fail_rate_when_in_control_pct": 6.6
+  }
+}

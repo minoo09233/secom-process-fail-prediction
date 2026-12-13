@@ -1,0 +1,30 @@
+{
+ "change_idx": 333,
+ "change_time": "2008-08-20 17:36:00",
+ "before": {
+  "n": 333,
+  "fail_pct": 14.4,
+  "S059_std": 12.82,
+  "S059_mean": 11.58
+ },
+ "after": {
+  "n": 1234,
+  "fail_pct": 4.5,
+  "S059_std": 6.73,
+  "S059_mean": 0.62
+ },
+ "spc_stable_baseline": {
+  "CL": 2.62,
+  "UCL": 37.29,
+  "LCL": -32.06,
+  "ooc_points": 2,
+  "fail_pct_ooc": 50.0,
+  "fail_pct_in": 4.5,
+  "fails_caught": 1,
+  "fails_total_after": 56
+ },
+ "fails_before": 48,
+ "fails_after": 56,
+ "sensors_std_ratio_over_2_or_under_0.5": 83,
+ "sensors_compared": 452
+}
