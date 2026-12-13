@@ -1,0 +1,5 @@
+# 원본 데이터는 올리지 않는다 (data/README.md 참고)
+data/*.data
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
